@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema POS - Hệ thống bán vé tại quầy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="pos-header">
+        <h1>🎬 CINEMA POS SYSTEM</h1>
+        <div class="movie-selector">
+            <label for="movieSelect">Chọn suất chiếu:</label>
+            <select id="movieSelect"></select>
+            <button id="resetDataBtn" class="btn-danger" title="Xóa dữ liệu cũ để test lại">Reset Dữ Liệu</button>
+        </div>
+    </header>
+
+    <main class="pos-container">
+        <!-- Khu vực trái: Sơ đồ rạp & Auto-pick -->
+        <section class="seat-section">
+            <div class="auto-pick-bar">
+                <span>⚡ Chọn nhanh ghế liền kề (Auto-pick):</span>
+                <input type="number" id="seatCountInput" min="1" max="8" value="2" placeholder="Số ghế">
+                <button id="autoPickBtn" class="btn-primary">Tìm & Chọn</button>
+            </div>
+
+            <div class="screen">MÀN HÌNH CHIẾU PHIM</div>
+
+            <!-- Sơ đồ ghế render động từ JS -->
+            <div id="seatMap" class="seat-map"></div>
+
+            <!-- Chú thích màu sắc -->
+            <div class="legend">
+                <div class="legend-item"><span class="seat-demo standard"></span> Thường (x1)</div>
+                <div class="legend-item"><span class="seat-demo vip"></span> VIP (x1.5)</div>
+                <div class="legend-item"><span class="seat-demo couple"></span> Couple (x2)</div>
+                <div class="legend-item"><span class="seat-demo selected"></span> Đang chọn</div>
+                <div class="legend-item"><span class="seat-demo sold"></span> Đã bán</div>
+            </div>
+        </section>
+
+        <!-- Khu vực phải: Giỏ hàng & Biểu đồ doanh thu -->
+        <aside class="sidebar-section">
+            <!-- Giỏ hàng Real-time -->
+            <div class="card cart-card">
+                <h2>🎟️ Chi tiết đặt vé</h2>
+                <p>Phim: <strong id="currentMovieName">---</strong></p>
+                <p>Giá gốc: <strong id="basePriceDisplay">0 VNĐ</strong></p>
+                <hr>
+                <ul id="cartList" class="cart-list">
+                    <li class="empty-msg">Chưa có ghế nào được chọn</li>
+                </ul>
+                <hr>
+                <div class="total-box">
+                    <span>Tổng thanh toán:</span>
+                    <strong id="totalPrice">0 VNĐ</strong>
+                </div>
+                <button id="checkoutBtn" class="btn-success">THANH TOÁN & XUẤT VÉ</button>
+            </div>
+
+            <!-- Dashboard Canvas Chart -->
+            <div class="card chart-card">
+                <h2>📊 Doanh thu theo phim (VNĐ)</h2>
+                <canvas id="revenueChart" width="380" height="220"></canvas>
+            </div>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
